@@ -1,0 +1,50 @@
+{
+  "name": "dsh-annotator",
+  "version": "0.1.0-candidate.16",
+  "description": "DOM element and region annotations for local development pages in DSH Web",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24",
+    "dsh": "0.2.1-rc.2"
+  },
+  "exports": {
+    ".": "./src/host.mjs",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/*.mjs",
+    "lib/client.js",
+    "lib/compatibility.json",
+    "cordis.patch.yml",
+    "README.md",
+    "docs/03-operations.md",
+    "dev/annotator.js"
+  ],
+  "dsh": {
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-api-workspace-controller"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "pack:candidate": "python3 scripts/pack.py"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HeShen-1/dsh-annotator.git"
+  },
+  "homepage": "https://github.com/HeShen-1/dsh-annotator#readme",
+  "bugs": {
+    "url": "https://github.com/HeShen-1/dsh-annotator/issues"
+  }
+}
