@@ -1,13 +1,13 @@
 {
   "name": "dsh-annotator",
-  "version": "0.1.0-candidate.16",
+  "version": "0.1.0-candidate.17",
   "description": "DOM element and region annotations for local development pages in DSH Web",
   "type": "module",
   "private": true,
   "license": "UNLICENSED",
   "engines": {
     "node": ">=24",
-    "dsh": "0.2.1-rc.2"
+    "dsh": "0.2.2-rc.5"
   },
   "exports": {
     ".": "./src/host.mjs",
@@ -25,6 +25,9 @@
     "dev/annotator.js"
   ],
   "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "inject": [
         "@deepseek-ai/dsh-client-ui-sidebar-right",
