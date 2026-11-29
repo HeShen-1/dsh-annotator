@@ -34,19 +34,9 @@ async function syncWrite(file, bytes) {
   const handle = await open(file, 'wx', 0o600);
   try { await handle.writeFile(bytes); await handle.sync(); } finally { await handle.close(); }
 }
-// Directory fsync is a POSIX durability step: it makes the rename itself durable.
-// Windows cannot open a directory as a file handle, and Node reports EPERM / EISDIR /
-// EBADF instead, so the call is best-effort there — the renamed entries are still
-// durable through NTFS metadata journaling. Everywhere else a failure is real and propagates.
-const DIRECTORY_SYNC_UNSUPPORTED = new Set(['EPERM', 'EISDIR', 'EBADF', 'EINVAL', 'ENOTSUP']);
-const syncIsBestEffort = () => process.platform === 'win32';
 async function syncDirectory(dir) {
-  let handle;
-  try { handle = await open(dir, 'r'); }
-  catch (error) { if (syncIsBestEffort() && DIRECTORY_SYNC_UNSUPPORTED.has(error.code)) return; throw error; }
-  try { await handle.sync(); }
-  catch (error) { if (!(syncIsBestEffort() && DIRECTORY_SYNC_UNSUPPORTED.has(error.code))) throw error; }
-  finally { await handle.close(); }
+  const handle = await open(dir, 'r');
+  try { await handle.sync(); } finally { await handle.close(); }
 }
 
 /** Immutable standard PNGs + readable manifest. Delivery events live separately. */

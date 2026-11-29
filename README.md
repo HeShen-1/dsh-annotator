@@ -2,7 +2,7 @@
 
 在 DSH Web 中打开本地开发页，直接点选元素或拖选区域、填写评论，把图文批注整理进输入框，再由你决定何时发送。
 
-**当前版本：`0.1.0-candidate.17`，公开测试版。** 目标宿主为 **DSH Web `0.2.2-rc.5`**，Node.js **24+**。不承诺其他 DSH 构建兼容；这是开发页批注插件，不是任意网站的浏览器扩展。
+**当前版本：`0.1.0-candidate.16`，公开测试版。** 目标宿主为 **DSH Web `0.2.1-rc.2`**，Node.js **24+**。不承诺其他 DSH 构建兼容；这是开发页批注插件，不是任意网站的浏览器扩展。
 
 ## 功能
 
@@ -16,7 +16,7 @@
 
 ## 安装
 
-1. 确认使用 DSH Web `0.2.2-rc.5`，先保存正在处理的工作。
+1. 确认使用 DSH Web `0.2.1-rc.2`，先保存正在处理的工作。
 2. 打开 DSH 的 **插件 → 添加插件**，输入仓库地址：
    ```text
    https://github.com/HeShen-1/dsh-annotator
@@ -24,7 +24,7 @@
 3. 启用插件，并按照 DSH 提示重启。也可下载 [Releases](https://github.com/HeShen-1/dsh-annotator/releases) 中的 `.tgz`，解压后从添加插件入口安装本地 `package` 目录。
 4. 在会话右侧的新标签页入口打开 **页面批注**。
 
-仓库包含已构建的 `lib/client.js`，安装不需要重新构建。`private: true` 用于防止误发布到 npm，不影响 GitHub 或本地目录安装。Windows 上目录 fsync 不可用，落盘依赖 NTFS 元数据日志；本版本已按平台处理，`npm test` 在 Windows 上同样 63 项全通过。
+仓库包含已构建的 `lib/client.js`，安装不需要重新构建。`private: true` 用于防止误发布到 npm，不影响 GitHub 或本地目录安装。
 
 ## 接入开发页
 
